@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AmbitionBox Dashboard</title>
+
+  <style>
+    body {
+        margin: 0;
+        padding: 0;
+        height: 100vh;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(135deg, #0f172a, #020617);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        overflow: hidden;
+        color: #e5e7eb;
+    }
+
+    /* Floating glow background */
+    body::before,
+    body::after {
+        content: "";
+        position: absolute;
+        width: 420px;
+        height: 420px;
+        background: rgba(59, 130, 246, 0.25);
+        filter: blur(120px);
+        animation: float 12s infinite alternate ease-in-out;
+    }
+
+    body::before {
+        top: -120px;
+        left: -120px;
+    }
+
+    body::after {
+        bottom: -120px;
+        right: -120px;
+        animation-duration: 15s;
+    }
+
+    @keyframes float {
+        from { transform: translateY(0); }
+        to { transform: translateY(50px); }
+    }
+
+    .container {
+        position: relative;
+        background: rgba(2, 6, 23, 0.75);
+        backdrop-filter: blur(14px);
+        padding: 36px 46px;
+        border-radius: 20px;
+        width: 430px;
+        box-shadow: 0 25px 60px rgba(0, 0, 0, 0.8);
+        text-align: center;
+        animation: fadeIn 0.9s ease;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    @keyframes fadeIn {
+        from {
+            opacity: 0;
+            transform: translateY(30px) scale(0.94);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+    }
+
+    h2 {
+        margin-bottom: 8px;
+        color: #60a5fa;
+        font-weight: 700;
+        letter-spacing: 0.4px;
+    }
+
+    .underline {
+        width: 72px;
+        height: 4px;
+        background: linear-gradient(90deg, #2563eb, #60a5fa);
+        margin: 0 auto 26px;
+        border-radius: 6px;
+        animation: expand 0.8s ease;
+    }
+
+    @keyframes expand {
+        from { width: 0; }
+        to { width: 72px; }
+    }
+
+    label {
+        font-weight: 600;
+        color: #93c5fd;
+        display: block;
+        text-align: left;
+        margin-top: 12px;
+    }
+
+    select,
+    input[type="number"] {
+        width: 100%;
+        padding: 14px;
+        margin-top: 8px;
+        border-radius: 12px;
+        border: 1px solid #1e293b;
+        font-size: 14px;
+        background: #020617;
+        color: #e5e7eb;
+        transition: all 0.3s ease;
+    }
+
+    select:hover,
+    input:hover {
+        border-color: #3b82f6;
+    }
+
+    select:focus,
+    input:focus {
+        outline: none;
+        border-color: #60a5fa;
+        box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.35);
+        transform: scale(1.03);
+    }
+
+    .hint {
+        font-size: 12px;
+        color: #94a3b8;
+        margin-top: 6px;
+        text-align: left;
+    }
+
+    /* Buttons */
+    button {
+        margin-top: 22px;
+        padding: 13px 26px;
+        border: none;
+        border-radius: 30px;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+    }
+
+    button::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: rgba(255, 255, 255, 0.15);
+        opacity: 0;
+        transition: opacity 0.3s ease;
+    }
+
+    button:hover::after {
+        opacity: 1;
+    }
+
+    button[formaction="/show_table"] {
+        background: linear-gradient(135deg, #2563eb, #1e40af);
+        color: white;
+    }
+
+    button[formaction="/show_visualization"] {
+        background: linear-gradient(135deg, #22c55e, #15803d);
+        color: white;
+        margin-left: 10px;
+    }
+
+    button:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.8);
+    }
+
+    button:active {
+        transform: scale(0.95);
+    }
+</style>
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h2>AmbitionBox Job Search</h2>
+        <p>Filter Job By City And Minimum Rating</p>
+        <div class="underline"></div>
+
+        <form method="post">
+
+            <select name="city">
+                <option value="">Select City</option>
+                <option>Ahmedabad</option>
+                <option>Bangaluru</option>
+                <option>Chennai</option>
+                <option>Delhi</option>
+                <option>Gurgaon</option>
+                <option>Hyderabad</option>
+                <option>Indore</option>
+                <option>Jaipur</option>
+                <option>Kolkata</option>
+                <option>Lucknow</option>
+                <option>Mumbai</option>
+                <option>Navi Mumbai </option>
+                <option>Nagpur</option>
+                <option>Noida</option>
+                <option>Pune</option>
+            </select>
+
+            <br><br>
+
+            <label for="rating">Rating:</label>
+            <input
+                type="number"
+                id="rating"
+                name="rating"
+                placeholder="Rating"
+                min="1.0"
+                max="5.0"
+                step="0.1"
+            >
+            <div class="hint">Select rating between 1.0 and 5.0</div>
+
+            <br>
+
+            <button formaction="/show_table">Show Table</button>
+            <button formaction="/show_visualization">Show Visualization</button>
+
+        </form>
+
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AmbitionBox Visualization</title>
+   <style>
+:root {
+    /* ===== THEME COLORS ===== */
+    --bg-main: #0f172a;      /* Dark background */
+    --bg-card: #020617;      /* Dark card background */
+    --bg-hover: #1e293b;     /* Hover effect */
+    
+    --primary: #3b82f6;      /* Primary gradient start */
+    --primary-dark: #1e40af; /* Primary gradient end */
+    --accent: #60a5fa;       /* Neon accent */
+    
+    --text-main: #e5e7eb;    /* Main text */
+    --text-muted: #cbd5e1;   /* Muted text */
+    --border-color: #1e293b; /* Table border */
+}
+
+/* ===== BODY ===== */
+body {
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    padding: 30px;
+    background: var(--bg-main);
+    color: var(--text-main);
+}
+
+/* ===== HEADINGS ===== */
+h2 {
+    color: var(--accent);
+    text-align: center;
+    margin-bottom: 25px;
+    font-size: 28px;
+    font-weight: 700;
+}
+
+/* ===== SUMMARY BLOCK ===== */
+.summary {
+    background: var(--bg-card);
+    padding: 25px 20px;
+    border-radius: 16px;
+    margin-bottom: 30px;
+    text-align: center;
+    box-shadow: 0 12px 25px rgba(0,0,0,0.7);
+    transition: all 0.3s ease;
+}
+
+.summary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 16px 40px rgba(0,0,0,0.8);
+}
+
+.summary p {
+    margin: 8px 0;
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--text-main);
+}
+
+/* ===== TABLE ===== */
+.table-container {
+    background: var(--bg-card);
+    padding: 20px;
+    border-radius: 16px;
+    box-shadow: 0 12px 25px rgba(0,0,0,0.7);
+    margin-bottom: 30px;
+    transition: all 0.3s ease;
+}
+
+.table-container:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 16px 40px rgba(0,0,0,0.8);
+}
+
+.top-heading {
+    font-weight: 700;
+    font-size: 18px;
+    margin-bottom: 12px;
+    text-align: center;
+    color: var(--accent);
+}
+
+/* Table styles */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+    background: var(--bg-card);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.6);
+}
+
+th, td {
+    padding: 12px 14px;
+    text-align: center;
+    font-size: 14px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+th {
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    color: #f8fafc;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    position: sticky;
+    top: 0;
+    z-index: 1;
+}
+
+td {
+    color: var(--text-main);
+}
+
+tr:hover {
+    background-color: var(--bg-hover);
+    transition: background 0.2s ease-in-out;
+}
+
+/* ===== CHARTS ===== */
+.charts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+}
+
+.chart-container {
+    background: var(--bg-card);
+    padding: 20px;
+    border-radius: 16px;
+    box-shadow: 0 12px 25px rgba(0,0,0,0.7);
+    flex: 1 1 500px;
+    min-width: 450px;
+    transition: all 0.3s ease;
+}
+
+.chart-container:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 16px 40px rgba(0,0,0,0.8);
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 1024px) {
+    .charts {
+        flex-direction: column;
+        align-items: center;
+    }
+    .chart-container,
+    .table-container {
+        min-width: 90%;
+    }
+}
+</style>
+
+
+
+</head>
+<body>
+
+<h2>AmbitionBox Visualization - {{ city }}</h2>
+
+<div class="summary">
+    <p><strong>Total Jobs Found:</strong> {{ visualization.total_jobs }}</p>
+    <p><strong>Rating Filter:</strong> {{ rating if rating else 'None' }}</p>
+    <p><strong>Average Rating:</strong> {{ visualization.average_rating }}</p>
+    <p><strong>Median Rating:</strong> {{ visualization.median_rating }}</p>
+    <p><strong>Showing Top 50 Companies by Rating</strong></p>
+</div>
+
+<!-- Top 10 Jobs Table -->
+<div class="table-container">
+    <div class="top-heading">Top 50 Jobs in {{ city }}</div>
+    <table>
+        <tr>
+            <th>Name</th>
+            <th>Rating</th>
+            <th>Industry</th>
+            <th>Location</th>
+        </tr>
+        {% for row in top50 %}
+        <tr>
+            <td>{{ row.name}}</td>
+            <td>{{ row.rating }}</td>
+            <td>{{ row.industry }}</td>
+            <td>{{ row.city}}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+
+<!-- Charts -->
+<div class="charts">
+    <div class="chart-container">
+        {{ pie_div | safe }}
+    </div>
+    <div class="chart-container">
+        {{ bar_div | safe }}
+    </div>
+    <div class="chart-container">
+        {{ box_div | safe }}
+    </div>
+    <div class="chart-container">
+        {{ mean_median_div | safe }}
+    </div>
+</div>
+
+</body>
+</html>

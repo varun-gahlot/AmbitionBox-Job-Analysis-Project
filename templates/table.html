@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Table</title>
+<style>
+    :root {
+        /* ===== THEME COLORS ===== */
+        --bg-main: #0f172a;
+        --bg-card: #020617;
+        --bg-hover: #1e293b;
+
+        --primary: #3b82f6;
+        --primary-dark: #1e40af;
+        --accent: #60a5fa;
+
+        --text-main: #e5e7eb;
+        --text-muted: #cbd5e1;
+        --border-color: #1e293b;
+    }
+
+    body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        padding: 30px;
+        background: var(--bg-main);
+        color: var(--text-main);
+    }
+
+    h2 {
+        color: var(--accent);
+        margin-bottom: 10px;
+    }
+
+    p {
+        margin: 5px 0;
+        color: var(--text-muted);
+    }
+
+    .info {
+        margin: 15px 0;
+        font-weight: 600;
+        color: var(--accent);
+        background: var(--bg-hover);
+        padding: 10px 15px;
+        border-radius: 6px;
+        display: inline-block;
+        border-left: 4px solid var(--primary);
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        background: var(--bg-card);
+        border-radius: 10px;
+        overflow: hidden;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.6);
+        margin-top: 20px;
+    }
+
+    th, td {
+        padding: 12px 14px;
+        text-align: center;
+        font-size: 14px;
+        border-bottom: 1px solid var(--border-color);
+    }
+
+    th {
+        background: linear-gradient(
+            135deg,
+            var(--primary),
+            var(--primary-dark)
+        );
+        color: #f8fafc;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        position: sticky;
+        top: 0;
+        z-index: 1;
+    }
+
+    tr:hover {
+        background-color: var(--bg-hover);
+        transition: background 0.2s ease-in-out;
+    }
+
+    td {
+        color: var(--text-main);
+    }
+</style>
+
+</head>
+<body>
+
+<h2>AmbitionBox Jobs Data</h2>
+
+<p><strong>City:</strong> {{ city }}</p>
+<p><strong>Minimum Rating:</strong> {{ rating }}</p>
+
+
+<p class="info">
+    Total Results Found: {{ total }}
+</p>
+
+<table>
+    <tr>
+       
+        {% for header in headers %}
+            <th>{{ header.upper() }}</th>
+        {% endfor %}
+    </tr>
+
+    {% for row in data %}
+    <tr>
+        {% for header in headers %}
+            <td>{{ row[header] }}</td>
+        {% endfor %}
+    </tr>
+    {% endfor %}
+</table>
+
+</body>
+</html>
